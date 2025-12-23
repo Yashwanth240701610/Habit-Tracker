@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="Personal Daily Tracker - Capture your daily thoughts and memories">
+    <title>Daily Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <h1 class="app-title">Daily Tracker</h1>
+            <button class="add-entry-btn" id="addEntryBtn" aria-label="Add new entry">
+                <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                <span class="btn-label">New Entry</span>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">📔</div>
+                <h2 class="empty-title">Start Your Journey</h2>
+                <p class="empty-message">Capture your thoughts, memories, and daily moments. Tap the button below to add your first entry.</p>
+            </div>
+
+            <!-- Entries Container -->
+            <div class="entries-container" id="entriesContainer" aria-live="polite">
+                <!-- Entries will be dynamically inserted here -->
+            </div>
+        </main>
+
+        <!-- Bottom Sheet Modal for Adding/Editing Entries -->
+        <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="bottom-sheet" id="bottomSheet" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+                <div class="sheet-handle"></div>
+                <div class="sheet-content">
+                    <h2 class="sheet-title" id="modalTitle">New Entry</h2>
+                    
+                    <form class="entry-form" id="entryForm">
+                        <input type="hidden" id="entryId" name="entryId">
+                        
+                        <!-- Emoji Selection -->
+                        <div class="emoji-section">
+                            <label class="emoji-label" id="emojiLabel">How are you feeling?</label>
+                            <div class="emoji-picker" role="group" aria-labelledby="emojiLabel" aria-label="Select an emoji">
+                                <button type="button" class="emoji-btn" data-emoji="😊" aria-label="Happy">😊</button>
+                                <button type="button" class="emoji-btn" data-emoji="😐" aria-label="Neutral">😐</button>
+                                <button type="button" class="emoji-btn" data-emoji="😢" aria-label="Sad">😢</button>
+                                <button type="button" class="emoji-btn" data-emoji="😡" aria-label="Frustrated">😡</button>
+                                <button type="button" class="emoji-btn" data-emoji="🤔" aria-label="Thoughtful">🤔</button>
+                                <button type="button" class="emoji-btn" data-emoji="🎉" aria-label="Excited">🎉</button>
+                                <button type="button" class="emoji-btn" data-emoji="😴" aria-label="Tired">😴</button>
+                                <button type="button" class="emoji-btn" data-emoji="💪" aria-label="Motivated">💪</button>
+                                <button type="button" class="emoji-btn" data-emoji="🙏" aria-label="Grateful">🙏</button>
+                                <button type="button" class="emoji-btn" data-emoji="❤️" aria-label="Loved">❤️</button>
+                            </div>
+                        </div>
+
+                        <!-- Text Input -->
+                        <div class="text-input-section">
+                            <label for="entryText" class="visually-hidden">Entry text</label>
+                            <textarea 
+                                id="entryText" 
+                                name="entryText"
+                                placeholder="What's on your mind today?"
+                                rows="4"
+                                maxlength="500"
+                                aria-describedby="charCounter"
+                            ></textarea>
+                            <div class="char-counter" id="charCounter" aria-live="polite">
+                                <span class="current-count">0</span> / <span class="max-count">500</span>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="confirm-modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+            <div class="confirm-backdrop"></div>
+            <div class="confirm-content">
+                <h3 class="confirm-title" id="confirmTitle">Delete Entry?</h3>
+                <p class="confirm-message">This action cannot be undone. Are you sure you want to delete this entry?</p>
+                <div class="confirm-actions">
+                    <button type="button" class="btn btn-secondary" id="confirmCancel">Keep Entry</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
